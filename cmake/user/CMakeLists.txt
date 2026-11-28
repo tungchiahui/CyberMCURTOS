@@ -26,6 +26,7 @@ set(Applications_Src
     ${CMAKE_CURRENT_SOURCE_DIR}/../../applications/mg513/odom_mg513.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../applications/pid/pid.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../applications/pid/pid_user.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../applications/ros2_transport/ros2_transport.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../applications/wire_protocol/protocol.cpp
 )
 
