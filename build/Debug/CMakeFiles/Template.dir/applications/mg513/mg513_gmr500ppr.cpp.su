@@ -1,0 +1,11 @@
+/home/tungchiahui/UserFolder/MySource/CyberMCURTOS/cmake/user/../../applications/mg513/mg513_gmr500ppr.hpp:137:8:constexpr MG513_GMR500PPR::Encoder::Encoder()	16	static
+/home/tungchiahui/UserFolder/MySource/CyberMCURTOS/cmake/user/../../applications/mg513/mg513_gmr500ppr.hpp:112:7:constexpr MG513_GMR500PPR::MG513_GMR500PPR()	16	static
+/home/tungchiahui/UserFolder/MySource/CyberMCURTOS/applications/mg513/mg513_gmr500ppr.cpp:87:6:void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef*)	24	static
+/home/tungchiahui/UserFolder/MySource/CyberMCURTOS/applications/mg513/mg513_gmr500ppr.cpp:192:6:void MG513_GMR500PPR::AT8236_Cmd::Init(TIM_HandleTypeDef*, uint32_t, TIM_HandleTypeDef*, uint32_t)	24	static
+/home/tungchiahui/UserFolder/MySource/CyberMCURTOS/applications/mg513/mg513_gmr500ppr.cpp:219:6:void MG513_GMR500PPR::AT8236_Cmd::PWM_Pulse_CMD(int)	24	static
+/home/tungchiahui/UserFolder/MySource/CyberMCURTOS/applications/mg513/mg513_gmr500ppr.cpp:246:6:void MG513_GMR500PPR::Encoder::Init(TIM_HandleTypeDef*)	16	static
+/home/tungchiahui/UserFolder/MySource/CyberMCURTOS/applications/mg513/mg513_gmr500ppr.cpp:256:6:void MG513_GMR500PPR::Encoder::get_finall_encoder_value(TIM_HandleTypeDef*)	16	static
+/home/tungchiahui/UserFolder/MySource/CyberMCURTOS/applications/mg513/mg513_gmr500ppr.cpp:268:9:int32_t MG513_GMR500PPR::Encoder::get_encoder_value(TIM_HandleTypeDef*)	24	static
+/home/tungchiahui/UserFolder/MySource/CyberMCURTOS/applications/mg513/mg513_gmr500ppr.cpp:285:6:void MG513_GMR500PPR::Encoder::motor_message_filtering(Encoder_TypeDef*, Motor_TypeDef*, fp32, uint8_t)	48	static
+/home/tungchiahui/UserFolder/MySource/CyberMCURTOS/applications/mg513/mg513_gmr500ppr.cpp:359:1:void __static_initialization_and_destruction_0()	16	static
+/home/tungchiahui/UserFolder/MySource/CyberMCURTOS/applications/mg513/mg513_gmr500ppr.cpp:359:1:cpp)	8	static

@@ -1,0 +1,40 @@
+# 在根目录创建可执行目标后，再添加本目录。
+if(NOT DEFINED CMAKE_CXX_STANDARD)
+    set(CMAKE_CXX_STANDARD 20)
+endif()
+if(NOT DEFINED CMAKE_CXX_EXTENSIONS)
+    set(CMAKE_CXX_EXTENSIONS ON)
+endif()
+set_target_properties(${CMAKE_PROJECT_NAME} PROPERTIES
+    CXX_STANDARD ${CMAKE_CXX_STANDARD}
+    CXX_STANDARD_REQUIRED ON
+    CXX_EXTENSIONS ${CMAKE_CXX_EXTENSIONS}
+)
+
+# 添加用户自己的头文件目录
+target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../applications/
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../bsp/boards/
+)
+
+# 添加源文件
+set(Applications_Src
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../applications/main/cpp_interface.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../applications/ahrs/MadgwickAHRS.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../applications/ahrs/MahonyAHRS.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../applications/mg513/mg513_gmr500ppr.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../applications/mg513/odom_mg513.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../applications/pid/pid.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../applications/pid/pid_user.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../applications/wire_protocol/protocol.cpp
+)
+
+set(Bsp_Boards_Src
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../bsp/boards/delay/bsp_delay.cpp
+    # ${CMAKE_CURRENT_SOURCE_DIR}/../../bsp/boards/xxx/xxx.cpp
+)
+
+target_sources(${CMAKE_PROJECT_NAME} PRIVATE 
+    ${Applications_Src}
+    ${Bsp_Boards_Src}
+    )

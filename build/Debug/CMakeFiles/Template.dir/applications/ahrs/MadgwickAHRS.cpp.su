@@ -1,0 +1,4 @@
+/home/tungchiahui/.local/share/stm32cube/bundles/gnu-tools-for-stm32/14.3.1+st.2/arm-none-eabi/include/c++/14.3.1/cmath:442:3:constexpr float std::sqrt(float)	16	static
+/home/tungchiahui/UserFolder/MySource/CyberMCURTOS/applications/ahrs/MadgwickAHRS.cpp:56:6:void MadgwickAHRSupdate(float, float, float, float, float, float, float, float, float)	192	static
+/home/tungchiahui/UserFolder/MySource/CyberMCURTOS/applications/ahrs/MadgwickAHRS.cpp:160:6:void MadgwickAHRSupdateIMU(float, float, float, float, float, float)	120	static
+/home/tungchiahui/UserFolder/MySource/CyberMCURTOS/applications/ahrs/MadgwickAHRS.cpp:237:7:float invSqrt(float)	32	static
