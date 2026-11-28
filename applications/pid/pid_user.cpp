@@ -6,8 +6,6 @@
 PID_Controller pid_controller;
 /***************/
 
-extern MG513_GMR500PPR mg513_gmr500ppr_motor[4];
-
 
 //PID参数句柄(结构体)
 pid_type_def pid_v_1[4],pid_pos_1[4];

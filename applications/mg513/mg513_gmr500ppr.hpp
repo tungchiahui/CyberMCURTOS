@@ -2,6 +2,7 @@
 
 #include  "common/struct_typedef.h"
 #include "tim.h"
+#include <array>
 
 #define ABS(x)	( (x>0) ? (x) : (-x) ) 
 
@@ -158,5 +159,5 @@ class MG513_GMR500PPR
 };
 
 
-extern MG513_GMR500PPR mg513_gmr500ppr_motor[4];
+extern std::array<MG513_GMR500PPR, 4> mg513_gmr500ppr_motor;
 

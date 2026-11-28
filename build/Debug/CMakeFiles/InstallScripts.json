@@ -1,9 +1,0 @@
-{
-	"InstallScripts" : 
-	[
-		"/home/tungchiahui/UserFolder/MySource/CyberMCURTOS/build/Debug/cmake_install.cmake",
-		"/home/tungchiahui/UserFolder/MySource/CyberMCURTOS/build/Debug/cmake/stm32cubemx/cmake_install.cmake",
-		"/home/tungchiahui/UserFolder/MySource/CyberMCURTOS/build/Debug/cmake/user/cmake_install.cmake"
-	],
-	"Parallel" : false
-}

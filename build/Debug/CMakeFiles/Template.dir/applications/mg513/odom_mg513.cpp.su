@@ -1,3 +1,0 @@
-/home/tungchiahui/.local/share/stm32cube/bundles/gnu-tools-for-stm32/14.3.1+st.2/arm-none-eabi/include/c++/14.3.1/cmath:181:3:constexpr float std::cos(float)	16	static
-/home/tungchiahui/.local/share/stm32cube/bundles/gnu-tools-for-stm32/14.3.1+st.2/arm-none-eabi/include/c++/14.3.1/cmath:404:3:constexpr float std::sin(float)	16	static
-/home/tungchiahui/UserFolder/MySource/CyberMCURTOS/applications/mg513/odom_mg513.cpp:19:6:void ODOM_Motor::Analysis(fp32)	40	static

@@ -1,19 +1,50 @@
 #include "mg513/mg513_gmr500ppr.hpp"
+#include <array>
 #include <cmath>
 #include <cstdlib>
 #include "stm32f407xx.h"
+#include "stm32f4xx_hal_def.h"
 #include "stm32f4xx_hal_tim.h"
 #include "tim.h"
 #include "pid/pid_user.hpp"
 #include "mg513/odom_mg513.hpp"
 #include "cmsis_os.h"
 
-
 //0号：左后
 //1号：左前
 //2号：右前
 //3号：右后
-MG513_GMR500PPR mg513_gmr500ppr_motor[4];
+std::array<MG513_GMR500PPR, 4> mg513_gmr500ppr_motor;
+
+extern osSemaphoreId_t MOTOR_ROS2_SemapHandle;
+
+extern "C"
+void chassis_task(void *)
+{
+    // 初始化编码器
+    mg513_gmr500ppr_motor[0].encoder.Init(&motor0_encoder_htim);
+    mg513_gmr500ppr_motor[1].encoder.Init(&motor1_encoder_htim);
+    mg513_gmr500ppr_motor[2].encoder.Init(&motor2_encoder_htim);
+    mg513_gmr500ppr_motor[3].encoder.Init(&motor3_encoder_htim);
+
+    // 编码器定时器中断
+    if (MOTOR_ROS2_SemapHandle == nullptr || HAL_TIM_Base_Start_IT(&htim6) != HAL_OK)
+    {
+        Error_Handler();
+        return;
+    }
+
+    for (;;)
+    {
+        if (osSemaphoreAcquire(MOTOR_ROS2_SemapHandle, osWaitForever) != osOK)
+        {
+            Error_Handler();
+            return;
+        }
+    }
+}
+
+
 
 
 #define LimitMax(input, max)   \
@@ -72,11 +103,6 @@ MG513_GMR500PPR mg513_gmr500ppr_motor[4];
 //    }
 //}
 
-
-//extern osSemaphoreId IMU_ROS2_SemapHandle;
-extern osSemaphoreId_t MOTOR_ROS2_SemapHandle;
-
-
 extern "C"
 /**
  * @brief       定时器更新中断回调函数
@@ -87,23 +113,16 @@ extern "C"
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 {
 	
-		BaseType_t xHigherPriorityTaskWoken = pdFALSE;
+	BaseType_t xHigherPriorityTaskWoken = pdFALSE;
 	
     /* FreeRTOS的时基，需要注释掉main.c中的HAL_TIM_PeriodElapsedCallback函数 */
     if (htim->Instance == TIM7) 
     {
-    HAL_IncTick();
+        HAL_IncTick();
     }
-		
-//		if(htim->Instance == TIM13)
-//		{
-//			//MPU6050读取
-//			mpu6050.Get.All();
-//			xSemaphoreGiveFromISR(IMU_ROS2_SemapHandle,&xHigherPriorityTaskWoken);
-//		}
 
     /* 电机编码器 */
-		//电机0
+	//电机0
 	if(htim->Instance == MOTOR0_ENCODER_TIM_BASE)
 	{
 		if(__HAL_TIM_IS_TIM_COUNTING_DOWN(&motor0_encoder_htim) == 1)                   /* 判断CR1的DIR位 */
@@ -115,8 +134,9 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 			mg513_gmr500ppr_motor[0].encoder.motor_encoder_count++;                          /* DIR位为0，也就是递增计数 */
 		}
 	}
-		//电机1
-		if(htim->Instance == MOTOR1_ENCODER_TIM_BASE)
+
+	//电机1
+	if(htim->Instance == MOTOR1_ENCODER_TIM_BASE)
 	{
 		if(__HAL_TIM_IS_TIM_COUNTING_DOWN(&motor1_encoder_htim) == 1)                   /* 判断CR1的DIR位 */
 		{
@@ -128,8 +148,8 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 		}
 	}
 	
-		//电机2
-		if(htim->Instance == MOTOR2_ENCODER_TIM_BASE)
+	//电机2
+	if(htim->Instance == MOTOR2_ENCODER_TIM_BASE)
 	{
 		if(__HAL_TIM_IS_TIM_COUNTING_DOWN(&motor2_encoder_htim) == 1)                   /* 判断CR1的DIR位 */
 		{
@@ -141,8 +161,8 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 		}
 	}
 	
-		//电机3
-		if(htim->Instance == MOTOR3_ENCODER_TIM_BASE)
+	//电机3
+	if(htim->Instance == MOTOR3_ENCODER_TIM_BASE)
 	{
 		if(__HAL_TIM_IS_TIM_COUNTING_DOWN(&motor3_encoder_htim) == 1)                   /* 判断CR1的DIR位 */
 		{
@@ -247,9 +267,14 @@ void MG513_GMR500PPR::Encoder::Init(TIM_HandleTypeDef *htim)
 {
     this->htim_encoder = htim;
 
-    HAL_TIM_Encoder_Start_IT(htim_encoder,TIM_CHANNEL_1);
-	  HAL_TIM_Encoder_Start_IT(htim_encoder,TIM_CHANNEL_2);
+    if(HAL_TIM_Encoder_Start_IT(htim_encoder,TIM_CHANNEL_1) != HAL_OK | HAL_TIM_Encoder_Start_IT(htim_encoder,TIM_CHANNEL_2) != HAL_OK)
+    {
+        Error_Handler();
+        return;
+    }
 
+    __HAL_TIM_CLEAR_FLAG(htim_encoder, TIM_FLAG_UPDATE);
+    __HAL_TIM_ENABLE_IT(htim_encoder, TIM_IT_UPDATE);
 }
 
 

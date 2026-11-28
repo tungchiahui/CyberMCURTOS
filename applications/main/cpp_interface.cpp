@@ -11,9 +11,6 @@ uint8_t ros2_rx_buffer[39];
 
 void cpp_main(void)
 {
-    //编码器定时器中断
-    HAL_TIM_Base_Start_IT(&htim6);
-
     //开启ROS2串口DMA接收中断
     // HAL_UART_Receive_DMA(&huart3,ros2_rx_buffer,sizeof(ros2_rx_buffer));
     HAL_UARTEx_ReceiveToIdle_DMA(&huart3, ros2_rx_buffer, sizeof(ros2_rx_buffer));
