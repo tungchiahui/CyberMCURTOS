@@ -113,7 +113,7 @@ extern "C"
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 {
 	
-	BaseType_t xHigherPriorityTaskWoken = pdFALSE;
+	// BaseType_t xHigherPriorityTaskWoken = pdFALSE;
 	
     /* FreeRTOS的时基，需要注释掉main.c中的HAL_TIM_PeriodElapsedCallback函数 */
     if (htim->Instance == TIM7) 
@@ -125,52 +125,56 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 	//电机0
 	if(htim->Instance == MOTOR0_ENCODER_TIM_BASE)
 	{
+		auto &count = mg513_gmr500ppr_motor[0].encoder.motor_encoder_count;
 		if(__HAL_TIM_IS_TIM_COUNTING_DOWN(&motor0_encoder_htim) == 1)                   /* 判断CR1的DIR位 */
 		{
-			mg513_gmr500ppr_motor[0].encoder.motor_encoder_count--;                           /* DIR位为1，也就是递减计数 */
+			count = count - 1;  /* DIR位为1，也就是递减计数 */
 		}
 		else
 		{
-			mg513_gmr500ppr_motor[0].encoder.motor_encoder_count++;                          /* DIR位为0，也就是递增计数 */
+			count = count + 1;  /* DIR位为0，也就是递增计数 */
 		}
 	}
 
 	//电机1
 	if(htim->Instance == MOTOR1_ENCODER_TIM_BASE)
 	{
+		auto &count = mg513_gmr500ppr_motor[1].encoder.motor_encoder_count;
 		if(__HAL_TIM_IS_TIM_COUNTING_DOWN(&motor1_encoder_htim) == 1)                   /* 判断CR1的DIR位 */
 		{
-			mg513_gmr500ppr_motor[1].encoder.motor_encoder_count--;                           /* DIR位为1，也就是递减计数 */
+			count = count - 1;  /* DIR位为1，也就是递减计数 */
 		}
 		else
 		{
-			mg513_gmr500ppr_motor[1].encoder.motor_encoder_count++;                          /* DIR位为0，也就是递增计数 */
+			count = count + 1;  /* DIR位为0，也就是递增计数 */
 		}
 	}
 	
 	//电机2
 	if(htim->Instance == MOTOR2_ENCODER_TIM_BASE)
 	{
+		auto &count = mg513_gmr500ppr_motor[2].encoder.motor_encoder_count;
 		if(__HAL_TIM_IS_TIM_COUNTING_DOWN(&motor2_encoder_htim) == 1)                   /* 判断CR1的DIR位 */
 		{
-			mg513_gmr500ppr_motor[2].encoder.motor_encoder_count--;                           /* DIR位为1，也就是递减计数 */
+			count = count - 1;  /* DIR位为1，也就是递减计数 */
 		}
 		else
 		{
-			mg513_gmr500ppr_motor[2].encoder.motor_encoder_count++;                          /* DIR位为0，也就是递增计数 */
+			count = count + 1;  /* DIR位为0，也就是递增计数 */
 		}
 	}
 	
 	//电机3
 	if(htim->Instance == MOTOR3_ENCODER_TIM_BASE)
 	{
+		auto &count = mg513_gmr500ppr_motor[3].encoder.motor_encoder_count;
 		if(__HAL_TIM_IS_TIM_COUNTING_DOWN(&motor3_encoder_htim) == 1)                   /* 判断CR1的DIR位 */
 		{
-			mg513_gmr500ppr_motor[3].encoder.motor_encoder_count--;                           /* DIR位为1，也就是递减计数 */
+			count = count - 1;  /* DIR位为1，也就是递减计数 */
 		}
 		else
 		{
-			mg513_gmr500ppr_motor[3].encoder.motor_encoder_count++;                          /* DIR位为0，也就是递增计数 */
+			count = count + 1;  /* DIR位为0，也就是递增计数 */
 		}
 	}
 
@@ -267,7 +271,8 @@ void MG513_GMR500PPR::Encoder::Init(TIM_HandleTypeDef *htim)
 {
     this->htim_encoder = htim;
 
-    if(HAL_TIM_Encoder_Start_IT(htim_encoder,TIM_CHANNEL_1) != HAL_OK | HAL_TIM_Encoder_Start_IT(htim_encoder,TIM_CHANNEL_2) != HAL_OK)
+    if ((HAL_TIM_Encoder_Start_IT(htim_encoder, TIM_CHANNEL_1) != HAL_OK) ||
+        (HAL_TIM_Encoder_Start_IT(htim_encoder, TIM_CHANNEL_2) != HAL_OK))
     {
         Error_Handler();
         return;
